@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creator Hub Studio</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="A private link hub and analytics dashboard for creators." />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#090708; --card:rgba(24,17,21,.88); --border:rgba(249,218,230,.14); --text:#fbf7f8; --muted:rgba(251,247,248,.66); --rose:#e03a7e; --rose-light:#f9dae6; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    html { scroll-behavior:smooth; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; background:radial-gradient(circle at 85% -5%,rgba(224,58,126,.22),transparent 45%),var(--bg); color:var(--text); line-height:1.55; -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:1040px; margin:0 auto; padding:0 20px; }
+    nav { display:flex; justify-content:space-between; align-items:center; padding:20px 0; }
+    .brand { font-family:"Cormorant Garamond",Georgia,serif; font-size:24px; font-weight:600; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:13px 24px; border-radius:999px; background:linear-gradient(135deg,#ec488c,#d6286e); color:#fff; font-weight:600; font-size:15px; text-decoration:none; border:none; cursor:pointer; }
+    .btn-ghost { background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16); }
+    .btn-sm { padding:9px 18px; font-size:13px; }
+    .hero { padding:56px 0 40px; text-align:center; }
+    .eyebrow { display:inline-block; font-size:12px; letter-spacing:.14em; text-transform:uppercase; color:var(--rose-light); border:1px solid var(--border); padding:6px 14px; border-radius:999px; margin-bottom:22px; }
+    h1 { font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(40px,7vw,72px); line-height:1.02; font-weight:600; max-width:820px; margin:0 auto 18px; }
+    .lead { font-size:clamp(16px,2.2vw,19px); color:var(--muted); max-width:640px; margin:0 auto 28px; }
+    .row { display:flex; gap:12px; justify-content:center; flex-wrap:wrap; }
+    section { padding:44px 0; }
+    h2 { font-family:"Cormorant Garamond",Georgia,serif; font-size:clamp(30px,4.5vw,42px); font-weight:600; margin-bottom:8px; }
+    .sub { color:var(--muted); max-width:620px; margin-bottom:26px; }
+    .grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:22px; padding:22px; backdrop-filter:blur(20px); }
+    .card h3 { font-size:16px; margin-bottom:6px; }
+    .card p { font-size:14px; color:var(--muted); }
+    .num { font-family:"Cormorant Garamond",serif; font-size:34px; color:var(--rose-light); }
+    .plan { display:flex; flex-direction:column; }
+    .plan.featured { border-color:rgba(236,72,140,.7); box-shadow:0 0 0 1px rgba(236,72,140,.35); }
+    .plan .tag { font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--rose-light); margin-bottom:8px; }
+    .plan .price { font-size:26px; font-weight:700; margin:10px 0 2px; }
+    .plan .price small { font-size:13px; color:var(--muted); font-weight:500; }
+    .plan ul { list-style:none; margin:14px 0 18px; display:grid; gap:8px; font-size:14px; }
+    .plan li::before { content:"+"; color:var(--rose); font-weight:700; margin-right:8px; }
+    .plan .btn { margin-top:auto; }
+    .honest { border-color:rgba(255,209,102,.4); background:rgba(255,209,102,.06); }
+    .honest ul { list-style:none; display:grid; gap:8px; font-size:14.5px; margin-top:10px; }
+    details { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:16px 18px; margin-bottom:10px; }
+    summary { cursor:pointer; font-weight:600; }
+    details p { color:var(--muted); font-size:14.5px; margin-top:8px; }
+    .cta { text-align:center; padding:56px 20px; margin:30px 0 60px; }
+    footer { text-align:center; color:var(--muted); font-size:12.5px; padding:0 0 40px; }
+    [hidden] { display:none !important; }
+    @media (max-width:820px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <span class="brand" id="studioName">Creator Hub Studio</span>
+      <a class="btn btn-ghost btn-sm" href="#plans">Plans</a>
+    </nav>
+
+    <header class="hero">
+      <span class="eyebrow">For creators with an audience</span>
+      <h1>Send every follower to the right place, and finally see what works.</h1>
+      <p class="lead" id="tagline">A private link hub and analytics dashboard for creators.</p>
+      <div class="row">
+        <a class="btn" id="samplePage" href="/">View Live Hub</a>
+        <a class="btn btn-ghost" id="sampleDash" href="/admin">Creator Admin</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>What she gets</h2>
+      <p class="sub">One page that does the job of a link tree, a tracker and a backup list, built around her brand.</p>
+      <div class="grid">
+        <div class="card"><h3>Branded link page</h3><p>Her photos, her colours, her wording. Fast on phones and built for the Instagram and TikTok in app browser.</p></div>
+        <div class="card"><h3>Private analytics</h3><p>Page views, unique visitors, outbound clicks, click rate, traffic sources and countries. Only she can see it, behind a login.</p></div>
+        <div class="card"><h3>Tracked campaign links</h3><p>One tap link builder for story, bio, reel and DM links, so she knows which post actually sent the traffic.</p></div>
+        <div class="card"><h3>Own her audience</h3><p>An email backup list she can export any time, so a banned account never means a lost audience.</p></div>
+        <div class="card"><h3>Edit without waiting</h3><p>She changes photos, links, wording and promo banners herself, and they go live instantly. Promos can be scheduled.</p></div>
+        <div class="card"><h3>Split testing</h3><p>Two hero photos or button texts run against each other, with a clear rule that waits for enough visits before naming a winner.</p></div>
+        <div class="card"><h3>Broken link checker</h3><p>One button tests every link on the page, so a dead link never costs her a fan.</p></div>
+        <div class="card"><h3>Age confirmation and privacy</h3><p>An 18 plus self confirmation, privacy and terms pages, and no raw IP addresses stored.</p></div>
+        <div class="card"><h3>Her own domain</h3><p>Runs on a domain she owns, so the link looks professional and stays hers.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>How it starts</h2>
+      <p class="sub">A creator can be live in days, not weeks.</p>
+      <div class="grid">
+        <div class="card"><div class="num">1</div><h3>Verify and brief</h3><p>She confirms the accounts and photos are hers and picks her look and links.</p></div>
+        <div class="card"><div class="num">2</div><h3>Build and review</h3><p>We build her page and dashboard and she reviews it on her own phone.</p></div>
+        <div class="card"><div class="num">3</div><h3>Launch and report</h3><p>Her domain goes live, tracked links go into her bios, and her numbers start filling in.</p></div>
+      </div>
+    </section>
+
+    <section id="plans">
+      <h2>Plans</h2>
+      <p class="sub" id="plansSub">Pick what fits her stage. She can move up any time.</p>
+      <div class="grid">
+        <div class="card plan" data-plan="starter">
+          <span class="tag">Starter</span><h3>Launch her page</h3>
+          <div class="price" data-price></div>
+          <ul><li>Branded landing page</li><li>Social links and main button</li><li>Mobile optimised</li><li>Age confirmation and legal pages</li></ul>
+          <a class="btn btn-ghost contact" href="#">Ask about Starter</a>
+        </div>
+        <div class="card plan featured" data-plan="professional">
+          <span class="tag">Professional</span><h3>Track what works</h3>
+          <div class="price" data-price></div>
+          <ul><li>Everything in Starter</li><li>Private analytics dashboard</li><li>Custom domain</li><li>Campaign tracking links</li><li>Monthly performance report</li></ul>
+          <a class="btn contact" href="#">Ask about Professional</a>
+        </div>
+        <div class="card plan" data-plan="managed">
+          <span class="tag">Managed</span><h3>We run it with her</h3>
+          <div class="price" data-price></div>
+          <ul><li>Everything in Professional</li><li>Content and link updates for her</li><li>Split testing</li><li>Backup email list and export</li><li>Ongoing support</li></ul>
+          <a class="btn btn-ghost contact" href="#">Ask about Managed</a>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="card honest">
+        <h2 style="font-size:28px;">What we promise, and what we do not</h2>
+        <ul>
+          <li>We promise a faster, cleaner path from her followers to her page, and honest numbers.</li>
+          <li>We never promise more subscribers or more income. Clicks to her page are measured. Paid subscriptions are not visible to us unless she shares that data.</li>
+          <li>We never show fake online status or fake reply claims.</li>
+          <li>We only build for creators who confirm the accounts and photos are theirs.</li>
+          <li>We never ask for her platform passwords.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Questions</h2>
+      <details><summary>Who owns the domain and the page?</summary><p>She does. The domain is registered in her name, and the agreement covers what happens if she leaves, including a handover of her content and email list.</p></details>
+      <details><summary>Will Instagram or TikTok ban the page?</summary><p>The page itself is kept non explicit, and we never show reviewers something different from what fans see. No one can guarantee platform decisions, which is why the backup email list exists.</p></details>
+      <details><summary>Can she see her numbers herself?</summary><p>Yes. She signs in to a private dashboard with her own passcode. She sees only her own data and can export it as a spreadsheet.</p></details>
+      <details><summary>Does it work for creators on Fansly and other platforms?</summary><p>Yes. The main button, the links and the colours are all editable, so it fits any platform she uses.</p></details>
+    </section>
+
+    <div class="card cta">
+      <h2>Ready to replace Linktree?</h2>
+      <p class="sub" style="margin:0 auto 22px;">One clean hub for all her social accounts, with private click tracking and her own domain.</p>
+      <div class="row">
+        <a class="btn" id="mainContact" href="#" hidden>Message me on WhatsApp</a>
+        <a class="btn btn-ghost" id="sampleDash2" href="/admin">Creator Admin</a>
+      </div>
+    </div>
+
+    <p class="sub" id="contactLine" style="text-align:center;margin:-30px auto 40px;" hidden></p>
+    <footer><span id="footName">Creator Hub Studio</span> · 18+ creators only · No fake claims</footer>
+  </div>
+
+  <script src="pitch-config.js"></script>
+  <script>
+    (function () {
+      var c = window.PITCH_CONFIG || {};
+      function $(s) { return document.querySelector(s); }
+      if (c.studioName) { $("#studioName").textContent = c.studioName; $("#footName").textContent = c.studioName; document.title = c.studioName; }
+      if (c.tagline) $("#tagline").textContent = c.tagline;
+      if (c.sampleDashboard) { $("#sampleDash").href = c.sampleDashboard; $("#sampleDash2").href = c.sampleDashboard; }
+      if (c.sampleCreatorPage) $("#samplePage").href = c.sampleCreatorPage;
+      if (c.contactEmail || c.contactPhone) {
+        var line = $("#contactLine");
+        line.hidden = false;
+        line.innerHTML = (c.contactPhone ? "WhatsApp or call: " + c.contactPhone : "") + (c.contactPhone && c.contactEmail ? " · " : "") + (c.contactEmail ? "Email: <a href=\"mailto:" + c.contactEmail + "\" style=\"color:var(--rose-light)\">" + c.contactEmail + "</a>" : "");
+      }
+      var hasContact = !!c.contactUrl;
+      document.querySelectorAll(".contact").forEach(function (a) {
+        if (hasContact) { a.href = c.contactUrl; } else { a.hidden = true; }
+      });
+      if (hasContact) { var m = $("#mainContact"); m.hidden = false; m.textContent = c.contactLabel || "Book a call"; }
+      document.querySelectorAll("[data-plan]").forEach(function (el) {
+        var p = (c.plans || {})[el.dataset.plan] || {};
+        var out = el.querySelector("[data-price]");
+        if (p.monthly || p.setup) {
+          out.innerHTML = (p.setup ? p.setup + " <small>setup</small>" : "") + (p.setup && p.monthly ? "  " : "") + (p.monthly ? p.monthly + " <small>per month</small>" : "");
+        } else { out.innerHTML = "<small>Ask for a quote</small>"; }
+      });
+    })();
+  </script>
+</body>
+</html>
