@@ -27,9 +27,36 @@
 
   <link rel="stylesheet" href="styles.css" />
 </head>
-<body>
-  <!-- Main Open Responsive Creator Hub -->
-  <main class="hub-shell">
+<body class="is-gated">
+  <!-- Step 1: Opening 18+ Gate -->
+  <section class="entry-gate" id="entryGate" aria-label="Age confirmation">
+    <div class="entry-gate__main">
+      <div class="entry-gate__card">
+        <img
+          class="entry-gate__avatar"
+          id="gateImg"
+          src="assets/photo-6.jpg"
+          alt="Megan Marie"
+          width="88"
+          height="88"
+          decoding="async"
+        />
+        <h1 class="entry-gate__name" id="gateName">Megan Marie</h1>
+        <button type="button" class="entry-gate__btn" id="gateContinueBtn">
+          I'm 18+, continue
+        </button>
+      </div>
+    </div>
+
+    <footer class="entry-gate__footer">
+      <a id="gateReportLink" href="report.html">Report</a>
+      <span aria-hidden="true">·</span>
+      <a id="gatePrivacyLink" href="privacy.html">Privacy</a>
+    </footer>
+  </section>
+
+  <!-- Main Open Responsive Creator Hub (Step 2) -->
+  <main class="hub-shell" id="hubShell" hidden>
     <div class="hub-card">
       <!-- Top Controls (Verified Badge + Share) -->
       <header class="hub-topbar">

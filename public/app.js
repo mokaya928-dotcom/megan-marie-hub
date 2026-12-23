@@ -286,6 +286,61 @@
   }
 
   /* ------------------------------------------------------------------------
+     Step 1 Opening Gate (Light Screen -> Reveal Main Hub)
+     ------------------------------------------------------------------------ */
+  function renderEntryGate() {
+    const gate = document.getElementById("entryGate");
+    const hubShell = document.getElementById("hubShell");
+    if (!gate || !hubShell) return;
+
+    const eg = cfg.entryGate || {};
+    const p = cfg.profile || {};
+    if (eg.enabled === false) {
+      gate.hidden = true;
+      hubShell.hidden = false;
+      document.body.classList.remove("is-gated");
+      return;
+    }
+
+    const gateImg = document.getElementById("gateImg");
+    if (gateImg) {
+      gateImg.src = eg.photo || p.heroImage || "assets/photo-6.jpg";
+      gateImg.alt = p.name || "Creator";
+      if (p.heroPosition && !eg.photo) gateImg.style.objectPosition = p.heroPosition;
+    }
+
+    const gateName = document.getElementById("gateName");
+    if (gateName && p.name) gateName.textContent = p.name;
+
+    const gateBtn = document.getElementById("gateContinueBtn");
+    if (gateBtn && eg.buttonText) gateBtn.textContent = eg.buttonText;
+
+    const reportLink = document.getElementById("gateReportLink");
+    if (reportLink) {
+      if (eg.reportUrl) reportLink.href = eg.reportUrl;
+      if (eg.reportLabel) reportLink.textContent = eg.reportLabel;
+    }
+
+    const privacyLink = document.getElementById("gatePrivacyLink");
+    if (privacyLink) {
+      if (eg.privacyUrl) privacyLink.href = eg.privacyUrl;
+      if (eg.privacyLabel) privacyLink.textContent = eg.privacyLabel;
+    }
+  }
+
+  function enterHubStep() {
+    const gate = document.getElementById("entryGate");
+    const hubShell = document.getElementById("hubShell");
+    if (!gate || !hubShell) return;
+
+    gate.hidden = true;
+    hubShell.hidden = false;
+    document.body.classList.remove("is-gated");
+    setAgeVerified();
+    window.scrollTo(0, 0);
+  }
+
+  /* ------------------------------------------------------------------------
      Render All Sections
      ------------------------------------------------------------------------ */
   function renderProfile() {
@@ -367,6 +422,11 @@
       if (!window.__stickyBound) {
         window.__stickyBound = true;
         const onScroll = () => {
+          const gate = document.getElementById("entryGate");
+          if (gate && !gate.hidden) {
+            stickyBar.hidden = true;
+            return;
+          }
           stickyBar.hidden = window.scrollY < 320;
         };
         window.addEventListener("scroll", onScroll, { passive: true });
@@ -748,6 +808,7 @@
 
     const params = new URLSearchParams(window.location.search);
     if (params.get("go") === "1" && !isInAppBrowser()) {
+      enterHubStep();
       openAgeModal(defaultVip);
     }
   }
@@ -879,9 +940,15 @@
      Boot Sequence (Render Immediately, Then Apply Any Live KV Overrides)
      ------------------------------------------------------------------------ */
   async function boot() {
+    const gateBtn = document.getElementById("gateContinueBtn");
+    if (gateBtn) {
+      gateBtn.addEventListener("click", enterHubStep);
+    }
+
     activeVariant = resolveVariant();
     applyThemePreset();
     initAgeGate();
+    renderEntryGate();
     renderProfile();
     renderSpotlight();
     renderAudienceChannel();
@@ -892,6 +959,7 @@
     await loadLiveOverrides();
     activeVariant = resolveVariant();
     applyThemePreset();
+    renderEntryGate();
     renderProfile();
     renderSpotlight();
     renderAudienceChannel();

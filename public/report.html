@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Report Page</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .doc-wrap { max-width: 680px; margin: 48px auto; padding: 0 20px; position: relative; z-index: 2; }
+    .doc-card { background: rgba(20, 15, 18, 0.92); border: 1px solid var(--border-subtle); border-radius: 26px; padding: 32px; }
+    .doc-card h1 { font-family: var(--font-display); font-size: 38px; margin-bottom: 12px; }
+    .doc-card h2 { font-size: 15px; color: var(--rose-light); margin-top: 22px; margin-bottom: 6px; }
+    .doc-card p { font-size: 14px; line-height: 1.65; color: var(--text-secondary); }
+    .doc-card a { color: var(--rose-mid); text-decoration: underline; }
+    .doc-back { display: inline-block; margin-bottom: 18px; font-size: 13px; color: var(--rose-mid); }
+  </style>
+</head>
+<body>
+  <main class="doc-wrap">
+    <a class="doc-back" href="index.html">← Back to Page</a>
+    <article class="doc-card">
+      <h1>Report a Concern</h1>
+      <p>If you need to report an issue with this page, broken link, or content ownership concern, please reach out through the official contact link below.</p>
+
+      <h2>1. Direct Contact</h2>
+      <p>You can message the creator directly via the official <a id="reportContact" href="https://www.instagram.com/theofficialmeganmarie" target="_blank" rel="noopener noreferrer">Contact link</a>.</p>
+
+      <h2>2. What to Include</h2>
+      <p>Please share the page URL and a brief description of the issue so it can be reviewed promptly.</p>
+    </article>
+  </main>
+  <script src="config.js"></script>
+  <script>
+    (function () {
+      var cfg = window.CREATOR_CONFIG;
+      var el = document.getElementById("reportContact");
+      if (cfg && cfg.legal && cfg.legal.contactUrl && el) {
+        el.href = cfg.legal.contactUrl;
+      }
+    })();
+  </script>
+</body>
+</html>

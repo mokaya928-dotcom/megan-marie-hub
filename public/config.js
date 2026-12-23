@@ -51,6 +51,19 @@ window.CREATOR_CONFIG = {
     heroPosition: "center 18%",
   },
 
+  /**
+   * Step 1 Opening Gate (shown before entering the main page)
+   */
+  entryGate: {
+    enabled: true,
+    photo: "",
+    buttonText: "I'm 18+, continue",
+    reportLabel: "Report",
+    reportUrl: "report.html",
+    privacyLabel: "Privacy",
+    privacyUrl: "privacy.html",
+  },
+
   spotlight: {
     id: "onlyfans",
     platform: "OnlyFans",
